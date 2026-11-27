@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberGuard | Threat Detection</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>🛡 CyberGuard</h2>
+        <p class="subtitle">Threat Intelligence</p>
+
+        <nav>
+            <a class="active" href="#dashboard">Dashboard</a>
+            <a href="#live-threat-analysis">Threat Monitoring</a>
+            <a href="#threat-history">Threat History</a>
+            <a href="#settings">Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main-content" id="dashboard">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Real-time cybersecurity monitoring</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                API Connected
+            </div>
+
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome">
+
+            <h2>Welcome to CyberGuard</h2>
+
+            <p>
+                Monitor network activity and detect suspicious behavior.
+            </p>
+
+        </section>
+
+        <!-- Activity Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Activities</p>
+                <h2 id="totalActivities">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Threats Detected</p>
+                <h2 id="threatCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Normal Activities</p>
+                <h2 id="normalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>System Status</p>
+                <h2 class="safe">PROTECTED</h2>
+            </div>
+
+        </section>
+
+        <!-- Live Network Activity -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Live Network Activity</h2>
+                    <p>Network statistics from this computer.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Connections</p>
+                    <h2 id="liveConnections">Loading...</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active Connections</p>
+                    <h2 id="liveActiveConnections">Loading...</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Bytes Sent</p>
+                    <h2 id="liveBytesSent">Loading...</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Bytes Received</p>
+                    <h2 id="liveBytesReceived">Loading...</h2>
+                </div>
+
+            </div>
+
+            <p id="liveNetworkTimestamp">
+                Waiting for network statistics...
+            </p>
+
+        </section>
+
+        <!-- Live Threat Analysis -->
+        <section class="panel" id="live-threat-analysis">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Live Threat Analysis</h2>
+                    <p>Automatic analysis of network traffic changes.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Threat Status</p>
+                    <h2 id="liveThreatStatus">WAITING</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>ML Anomaly</p>
+                    <h2 id="liveMLStatus">WAITING</h2>
+                </div>
+
+            </div>
+
+            <div class="result-box" id="liveThreatResult">
+                Waiting for live threat analysis...
+            </div>
+
+            <p id="liveThreatTimestamp">
+                Analysis has not started yet.
+            </p>
+
+        </section>
+
+        <!-- Threat Detection Test -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Threat Detection Test</h2>
+                    <p>Send simulated network activity to the Flask API.</p>
+                </div>
+            </div>
+
+            <div class="test-controls">
+
+                <button onclick="sendTest('normal')">
+                    Normal Activity
+                </button>
+
+                <button onclick="sendTest('brute')">
+                    Brute-force Test
+                </button>
+
+                <button onclick="sendTest('scan')">
+                    Port Scan Test
+                </button>
+
+                <button onclick="sendTest('traffic')">
+                    High Traffic Test
+                </button>
+
+            </div>
+
+            <div id="result" class="result-box">
+                Waiting for test activity...
+            </div>
+
+        </section>
+
+        <!-- Threat History -->
+        <section class="panel" id="threat-history">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Recent Threat Activity</h2>
+                    <p>Latest results from your detection engine.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Source IP</th>
+                            <th>Activity</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTable">
+                        <tr>
+                            <td colspan="4">
+                                No activity recorded yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Settings -->
+        <section class="panel" id="settings">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Configure your CyberGuard dashboard.</p>
+                </div>
+            </div>
+
+            <div class="settings-container">
+
+                <!-- Network Monitoring -->
+                <div class="setting-item">
+
+                    <div>
+                        <h3>Network Monitoring</h3>
+                        <p>
+                            Enable or disable automatic dashboard monitoring.
+                        </p>
+                    </div>
+
+                    <label class="setting-control">
+                        <input
+                            type="checkbox"
+                            id="monitoringToggle"
+                            checked
+                        >
+                        <span>Enabled</span>
+                    </label>
+
+                </div>
+
+                <!-- Refresh Interval -->
+                <div class="setting-item">
+
+                    <div>
+                        <h3>Network Refresh Interval</h3>
+                        <p>
+                            Choose how often network statistics update.
+                        </p>
+                    </div>
+
+                    <select id="refreshInterval">
+                        <option value="5">5 seconds</option>
+                        <option value="10">10 seconds</option>
+                        <option value="15">15 seconds</option>
+                        <option value="30">30 seconds</option>
+                    </select>
+
+                </div>
+
+                <!-- Save Settings -->
+                <div class="settings-actions">
+
+                    <button id="saveSettings">
+                        Save Settings
+                    </button>
+
+                    <span id="settingsMessage"></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,4 +1,7 @@
+
 Flask
 psutil
 scikit-learn
 numpy
+pandas
+gunicorn
